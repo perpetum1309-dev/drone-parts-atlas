@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дрон по частям · Атлас конструкции</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.js"}}</script>
+</head><body>
+<header><div class="brand"><i aria-hidden="true">✣</i> Дрон по частям</div><span>ИТМО / ЧС</span></header>
+<main>
+<section class="intro"><div><small>Интерактивный атлас</small><h1>Устройство дронов</h1></div>
+<div class="switch" role="group" aria-label="Выбор модели"><button data-model="model" aria-pressed="true">Freestyle 5″</button><button data-model="model3" aria-pressed="false">Freestyle 3″</button><button data-model="crazy" aria-pressed="false">Crazyflie 2.1</button><button data-model="comet" aria-pressed="false">COMET Y6</button></div></section>
+<div class="layout"><section class="stage" aria-label="Трёхмерная модель"><div class="title"><small id="author">OpenDrone</small><h2 id="modelName">Freestyle 5″</h2><span id="measure">Диаметр винта 12,7 см</span></div>
+<div id="view"></div><output id="status" role="status">Загрузка модели…</output>
+<div class="bar"><button id="reset" disabled>Сбросить вид</button><span>Тяните для вращения · Колесо или два пальца для масштаба</span></div></section>
+<aside><h2>Узлы конструкции</h2><p>Выберите узел на дроне или в списке.</p>
+<nav id="parts" aria-label="Компоненты"></nav><article aria-live="polite"><h3 id="name"></h3><p id="description"></p><p id="purpose"></p><button id="move" hidden></button></article></aside></div></main>
+<footer><span>Учебный проект по защите в ЧС</span><a id="source" href="https://opendrone.be/">Исходные модели OpenDrone ↗</a></footer>
+<script type="module" src="scene.js"></script></body></html>
+
+
+
+

@@ -1,0 +1,32 @@
+{
+  "chunks": [
+    {
+      "id": "battery_holder",
+      "file": "battery_holder.glb"
+    },
+    {
+      "id": "pin_headers",
+      "file": "pin_headers.glb"
+    },
+    {
+      "id": "battery",
+      "file": "battery.glb"
+    },
+    {
+      "id": "cf_body_001",
+      "file": "cf_body_001.glb"
+    },
+    {
+      "id": "Cylinder",
+      "file": "Cylinder.glb"
+    },
+    {
+      "id": "motor_mount",
+      "file": "motor_mount.glb"
+    },
+    {
+      "id": "cw_prop",
+      "file": "cw_prop.glb"
+    }
+  ]
+}

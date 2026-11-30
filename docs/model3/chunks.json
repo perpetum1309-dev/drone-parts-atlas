@@ -1,0 +1,47 @@
+{
+  "_note": "Written by build-hero.mjs --split. Array order is load order: the runtime shows each chunk as it lands.",
+  "chunks": [
+    {
+      "id": "frame",
+      "label": "airframe",
+      "file": "frame.glb",
+      "bytes": 386524,
+      "verts": 38659
+    },
+    {
+      "id": "drive",
+      "label": "motors and props",
+      "file": "drive.glb",
+      "bytes": 187380,
+      "verts": 21548
+    },
+    {
+      "id": "board-OpenESC-20x20-4in1-mini",
+      "label": "OpenESC-20x20-4in1-mini",
+      "file": "board-OpenESC-20x20-4in1-mini.glb",
+      "bytes": 605596,
+      "verts": 109303
+    },
+    {
+      "id": "board-OpenFC-Lite-Mini",
+      "label": "OpenFC-Lite-Mini",
+      "file": "board-OpenFC-Lite-Mini.glb",
+      "bytes": 515020,
+      "verts": 89268
+    },
+    {
+      "id": "board-OpenRX-Lite-UFL",
+      "label": "OpenRX-Lite-UFL",
+      "file": "board-OpenRX-Lite-UFL.glb",
+      "bytes": 268836,
+      "verts": 39157
+    },
+    {
+      "id": "video",
+      "label": "video system",
+      "file": "video.glb",
+      "bytes": 1278312,
+      "verts": 182394
+    }
+  ]
+}
