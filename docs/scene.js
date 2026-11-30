@@ -99,8 +99,6 @@ async function start(){
       el('modelName').textContent=catalog[folder]?.name || (folder===compact?'Freestyle 3″':'Freestyle 5″');
       el('measure').textContent=catalog[folder]?.note || (folder===compact?'Диаметр винта 7,62 см':'Диаметр винта 12,7 см');
       el('author').textContent=catalog[folder]?.author || 'OpenDrone';
-      el('source').href=catalog[folder]?.source || 'https://opendrone.be/';
-      el('source').textContent=catalog[folder] ? 'Источник модели · '+catalog[folder].license+' ↗' : 'Исходные модели OpenDrone ↗';
       buildList();
       buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.model===active)));
       select(selected);
