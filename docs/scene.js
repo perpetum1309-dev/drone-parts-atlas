@@ -12,6 +12,19 @@ const speed = 0.16;
 const cameraDirection = new T.Vector3(1,0.82,1.15).normalize();
 const directions = {frame:[0,-1,0],drive:[0,1,0],'board-OpenFC-Lite':[1,0.6,0],'board-OpenESC-30x30-4in1':[-1,0.5,0],'board-OpenRX-Mono':[0,0.8,1]};
 let selected = null;
+Object.assign(directions,{
+  video:[0,0,1.35], battery:[1.5,0,0], battery_holder:[0,1.5,0], cf_body_001:[0,-1.35,0],
+  Cylinder:[-1.6,0,0], cw_prop:[0,0,1.6], core:[0,1.6,0], arms:[-1.7,0,0],
+  holders:[1.7,0,0], rotors:[0,0,1.9], batteryPack:[0,-1.5,0]
+});
+const owners={
+  crazy:{pin_headers:'cf_body_001',motor_mount:'Cylinder'},
+  comet:{legs:'core',handle:'core'}
+};
+const stackHardware={
+  model:['Socket button head screw M3x0.5 x 20','Prevailing torque nut M3x0.5'],
+  model3:['Hexalobular socket pan head screw M2x0.40 x 20','Hex nut grade A & B M2x0.4']
+};
 const cards = folder => catalog[folder]?.cards || parts;
 
 async function start(){
@@ -42,9 +55,18 @@ async function start(){
     const {chunks}=await response.json();
     const root=new T.Group();
     const nodes=new Map();
+    const hardware=[];
     for(const chunk of chunks){
-      const id=equivalent[chunk.id] || chunk.id;
-      const mesh=(await loader.loadAsync('./'+folder+'/'+chunk.file)).scene;
+      const id=owners[folder]?.[chunk.id] || equivalent[chunk.id] || chunk.id;
+      const asset=await loader.loadAsync('./'+folder+'/'+chunk.file);
+      const mesh=asset.scene;
+      if(id==='frame'){
+        mesh.traverse(node=>{
+          const index=asset.parser.associations.get(node)?.nodes;
+          const name=asset.parser.json.nodes[index]?.name;
+          if(stackHardware[folder]?.includes(name)) hardware.push(node);
+        });
+      }
       const group=nodes.get(id) || new T.Group();
       group.add(mesh);
       if(!nodes.has(id)) root.add(group);
@@ -57,6 +79,16 @@ async function start(){
       });
       nodes.set(id,group);
     }
+    if(stackHardware[folder]){
+      if(hardware.length!==8) throw Error('Несовпадение крепежа плат');
+      root.updateMatrixWorld(true);
+      const board=nodes.get('board-OpenFC-Lite');
+      for(const node of hardware){
+        board.attach(node);
+        node.traverse(child=>{if(child.isMesh) child.userData.part='board-OpenFC-Lite';});
+      }
+    }
+    for(const id of nodes.keys()) if(!cards(folder)[id]) throw Error('Нет карточки '+id);
     for(const id of Object.keys(cards(folder))) if(!nodes.has(id)) throw Error('Отсутствует узел '+id);
     const sphere=new T.Box3().setFromObject(root).getBoundingSphere(new T.Sphere());
     const model={root,nodes,sphere};
@@ -71,18 +103,11 @@ async function start(){
     try{
       const next=await load(folder);
       const offset=camera.position.clone().sub(controls.target);
-      const apart=selected && groups.get(selected)?.userData.apart;
       if(assembly) scene.remove(assembly);
       assembly=next.root;
       scene.add(assembly);
       groups=next.nodes;
-      for(const group of groups.values()){
-        group.userData.amount=0;
-        group.userData.apart=false;
-        group.position.set(0,0,0);
-      }
       if(!cards(folder)[selected]) selected=null;
-      if(apart && selected) groups.get(selected).userData.apart=true;
       center=next.sphere.center;
       const fixedScale = active && !catalog[active] && !catalog[folder];
       const previousRadius=radius;
@@ -201,7 +226,7 @@ async function start(){
       const target=Number(state.apart);
       state.amount+=(target-state.amount)*speed;
       if(Math.abs(target-state.amount)<0.001) state.amount=target;
-      group.position.fromArray(directions[id] || [0.65,1,0.35]).multiplyScalar(state.amount*radius*0.8);
+      group.position.fromArray(directions[active==='comet' && id==='battery' ? 'batteryPack' : id]).multiplyScalar(state.amount*radius*0.8);
     }
     renderer.render(scene,camera);
   });
@@ -215,5 +240,6 @@ function showError(error,retryAction){
   el('status').append(retry);
 }
 start().catch(error=>showError(error,()=>location.reload()));
+
 
 
